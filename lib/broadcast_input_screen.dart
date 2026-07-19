@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'broadcast_result_screen.dart';
+import 'broadcast_channel.dart';
 
 class BroadcastInputScreen extends StatefulWidget {
   const BroadcastInputScreen({super.key});
@@ -33,19 +34,24 @@ class _BroadcastInputScreenState extends State<BroadcastInputScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
+        ElevatedButton(
+          onPressed: () async {
+            BroadcastChannel.onMessageReceived = (receivedMessage) {
+              if (mounted) {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => BroadcastResultScreen(
-                      message: _textController.text,
+                      message: receivedMessage,
                     ),
                   ),
                 );
-              },
-              child: const Text('Send Broadcast'),
-            ),
+              }
+            };
+            await BroadcastChannel.sendBroadcast(_textController.text);
+          },
+          child: const Text('Send Broadcast'),
+        ),
           ],
         ),
       ),

@@ -2,9 +2,13 @@ import 'image_scale_screen.dart';
 import 'broadcast_selection_screen.dart';
 import 'package:flutter/material.dart';
 import 'video_screen.dart';
+import 'audio_screen.dart';
+import 'broadcast_channel.dart';
+
 
 
 void main() {
+  BroadcastChannel.init();
   runApp(const MyApp());
 }
 
@@ -77,8 +81,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ListTile(
               title: const Text('Audio'),
               onTap: () {
-                setState(() => _currentPage = 'Audio');
                 Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const AudioScreen()),
+                );
               },
             ),
           ],
