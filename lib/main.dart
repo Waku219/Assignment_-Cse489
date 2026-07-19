@@ -8,6 +8,7 @@ import 'broadcast_channel.dart';
 
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   BroadcastChannel.init();
   runApp(const MyApp());
 }
